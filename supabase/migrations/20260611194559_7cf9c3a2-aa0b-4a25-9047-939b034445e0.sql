@@ -1,0 +1,1 @@
+ALTER TABLE public.signals ADD COLUMN IF NOT EXISTS entry_hit boolean NOT NULL DEFAULT false; ALTER TABLE public.signals ADD COLUMN IF NOT EXISTS entry_hit_at timestamptz;
