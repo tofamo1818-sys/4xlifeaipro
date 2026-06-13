@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as SupportRouteImport } from './routes/support'
 import { Route as SignalsRouteImport } from './routes/signals'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as ReferralRouteImport } from './routes/referral'
 import { Route as PlansRouteImport } from './routes/plans'
 import { Route as MarketsRouteImport } from './routes/markets'
 import { Route as AdminRouteImport } from './routes/admin'
@@ -33,6 +34,11 @@ const SignalsRoute = SignalsRouteImport.update({
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReferralRoute = ReferralRouteImport.update({
+  id: '/referral',
+  path: '/referral',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PlansRoute = PlansRouteImport.update({
@@ -77,6 +83,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRoute
   '/markets': typeof MarketsRoute
   '/plans': typeof PlansRoute
+  '/referral': typeof ReferralRoute
   '/reset-password': typeof ResetPasswordRoute
   '/signals': typeof SignalsRoute
   '/support': typeof SupportRoute
@@ -89,6 +96,7 @@ export interface FileRoutesByTo {
   '/admin': typeof AdminRoute
   '/markets': typeof MarketsRoute
   '/plans': typeof PlansRoute
+  '/referral': typeof ReferralRoute
   '/reset-password': typeof ResetPasswordRoute
   '/signals': typeof SignalsRoute
   '/support': typeof SupportRoute
@@ -102,6 +110,7 @@ export interface FileRoutesById {
   '/admin': typeof AdminRoute
   '/markets': typeof MarketsRoute
   '/plans': typeof PlansRoute
+  '/referral': typeof ReferralRoute
   '/reset-password': typeof ResetPasswordRoute
   '/signals': typeof SignalsRoute
   '/support': typeof SupportRoute
@@ -116,6 +125,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/markets'
     | '/plans'
+    | '/referral'
     | '/reset-password'
     | '/signals'
     | '/support'
@@ -128,6 +138,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/markets'
     | '/plans'
+    | '/referral'
     | '/reset-password'
     | '/signals'
     | '/support'
@@ -140,6 +151,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/markets'
     | '/plans'
+    | '/referral'
     | '/reset-password'
     | '/signals'
     | '/support'
@@ -153,6 +165,7 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRoute
   MarketsRoute: typeof MarketsRoute
   PlansRoute: typeof PlansRoute
+  ReferralRoute: typeof ReferralRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SignalsRoute: typeof SignalsRoute
   SupportRoute: typeof SupportRoute
@@ -182,6 +195,13 @@ declare module '@tanstack/react-router' {
       path: '/reset-password'
       fullPath: '/reset-password'
       preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/referral': {
+      id: '/referral'
+      path: '/referral'
+      fullPath: '/referral'
+      preLoaderRoute: typeof ReferralRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/plans': {
@@ -241,6 +261,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRoute: AdminRoute,
   MarketsRoute: MarketsRoute,
   PlansRoute: PlansRoute,
+  ReferralRoute: ReferralRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SignalsRoute: SignalsRoute,
   SupportRoute: SupportRoute,

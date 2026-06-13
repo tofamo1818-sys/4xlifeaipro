@@ -12,6 +12,8 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { TopNav } from "../components/TopNav";
+import { Footer } from "../components/Footer";
+import { SupportChatbot } from "../components/SupportChatbot";
 
 function NotFoundComponent() {
   return (
@@ -118,9 +120,14 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <TopNav />
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <div className="flex min-h-screen flex-col">
+        <TopNav />
+        <main className="flex-1">
+          <Outlet />
+        </main>
+        <Footer />
+        <SupportChatbot />
+      </div>
     </QueryClientProvider>
   );
 }

@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import { Activity, Menu, X, Send, ExternalLink, LogIn, LogOut, Shield } from "lucide-react";
+import { Activity, Menu, X, Send, ExternalLink, LogIn, LogOut, Shield, Target } from "lucide-react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { AuthModal } from "./AuthModal";
 import { NotificationBell } from "./NotificationBell";
+import { AICoachPanel } from "./AICoachPanel";
 import { useAuth, signOut } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -13,6 +14,7 @@ const NAV_LINKS = [
   { label: "Markets", to: "/markets" as const },
   { label: "Plans", to: "/plans" as const },
   { label: "Support", to: "/support" as const },
+  { label: "Refer & Earn", to: "/referral" as const },
 ];
 
 const TELEGRAM_URL = "https://t.me/TOFIFX1";
@@ -21,6 +23,7 @@ const EXNESS_URL = "https://one.exnessonelink.com/a/gijbn8bqpa";
 export function TopNav() {
   const [open, setOpen] = useState(false);
   const [authOpen, setAuthOpen] = useState(false);
+  const [coachOpen, setCoachOpen] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
   const [adminCount, setAdminCount] = useState(0);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
@@ -136,6 +139,12 @@ export function TopNav() {
 
           {/* Right (desktop) */}
           <div className="ml-auto hidden items-center gap-2 lg:flex">
+            <button
+              onClick={() => setCoachOpen(true)}
+              className="inline-flex items-center gap-1.5 rounded-md border border-accent-cyan/40 bg-accent-cyan/10 px-3 py-1.5 font-mono text-[11px] font-bold tracking-widest text-accent-cyan hover:bg-accent-cyan/20 transition-colors"
+            >
+              <Target className="size-3.5" /> AI COACH
+            </button>
             <a
               href={TELEGRAM_URL}
               target="_blank"
@@ -240,6 +249,12 @@ export function TopNav() {
 
 
               <div className="mt-6 space-y-2">
+                <button
+                  onClick={() => { setOpen(false); setCoachOpen(true); }}
+                  className="flex w-full items-center justify-center gap-2 rounded-md border border-accent-cyan/40 bg-accent-cyan/10 px-3 py-3 font-mono text-xs font-bold tracking-widest text-accent-cyan"
+                >
+                  <Target className="size-4" /> AI COACH
+                </button>
                 <a
                   href={TELEGRAM_URL}
                   target="_blank"
@@ -287,6 +302,7 @@ export function TopNav() {
       )}
 
       <AuthModal open={authOpen} onClose={() => setAuthOpen(false)} />
+      <AICoachPanel open={coachOpen} onClose={() => setCoachOpen(false)} />
     </>
   );
 }
